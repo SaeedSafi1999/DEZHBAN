@@ -1,0 +1,37 @@
+[package]
+name = "dezhban"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Zero-dependency sync and runtime-independent async resilience strategies"
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+documentation = "https://docs.rs/dezhban"
+keywords = ["resilience", "retry", "circuit-breaker", "rate-limiter", "poly"]
+categories = ["asynchronous", "no-std"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[features]
+default = ["std"]
+alloc = []
+std = ["alloc"]
+threaded = ["std"]
+
+[[bench]]
+name = "strategies"
+harness = false
+required-features = ["std"]
+
+[[example]]
+name = "integrations"
+required-features = ["std"]
+
+[[example]]
+name = "async_service"
+required-features = ["std"]
+
+[[example]]
+name = "all_strategies"
+required-features = ["std"]

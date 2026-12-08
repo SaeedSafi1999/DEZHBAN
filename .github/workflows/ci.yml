@@ -1,0 +1,37 @@
+name: dezhban CI
+
+on: [push, pull_request]
+
+jobs:
+  verify:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy
+      - run: cargo +stable fmt --all -- --check
+      - run: cargo +stable clippy --locked --all-targets --all-features -- -D warnings
+      - run: cargo +stable test --locked --all-features
+      - run: cargo +stable test --locked --doc
+      - run: cargo +stable check --locked --all-targets --all-features
+      - run: cargo +stable build --locked --release
+      - run: cargo +stable package --locked --allow-dirty
+      - run: cargo +stable tree --locked --all-features --target all
+      - run: pwsh -File ci/check-dependencies.ps1
+  feature-matrix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal --target thumbv6m-none-eabi
+      - run: cargo +stable check --locked --no-default-features --target thumbv6m-none-eabi
+      - run: cargo +stable check --locked --no-default-features --features alloc --target thumbv6m-none-eabi
+      - run: pwsh -File ci/check-features.ps1
+      - run: rustup toolchain install 1.85.0 --profile minimal
+      - run: cargo +1.85.0 check --locked --all-targets --all-features
+  benchmarks:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo +stable bench --locked --all-features
