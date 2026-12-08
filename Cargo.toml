@@ -7,6 +7,7 @@ description = "Zero-dependency sync and runtime-independent async resilience str
 license = "MIT OR Apache-2.0"
 readme = "README.md"
 documentation = "https://docs.rs/dezhban"
+repository = "https://github.com/SaeedSafi1999/DEZHBAN"
 keywords = ["resilience", "retry", "circuit-breaker", "rate-limiter", "poly"]
 categories = ["asynchronous", "no-std"]
 
@@ -34,4 +35,8 @@ required-features = ["std"]
 
 [[example]]
 name = "all_strategies"
+required-features = ["std"]
+
+[[example]]
+name = "retry_and_breaker"
 required-features = ["std"]

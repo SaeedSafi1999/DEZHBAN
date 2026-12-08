@@ -2,7 +2,7 @@
 
 Compose retries, deadlines, circuit breakers, and resource limits around a Rust operation. `dezhban` has **zero third-party dependencies**, runs synchronous code and async futures, and supports a `no_std` core. It requires Rust 1.85 or newer and forbids unsafe code.
 
-[API reference](https://docs.rs/dezhban) · [Strategy guide](docs/strategies.md) · [Runnable walkthrough](examples/all_strategies.rs) · [Benchmarks](docs/benchmarks.md)
+[crates.io](https://crates.io/crates/dezhban) · [API reference](https://docs.rs/dezhban) · [Strategy guide](docs/strategies.md) · [Benchmarks](docs/benchmarks.md)
 
 ## Install
 
@@ -59,7 +59,7 @@ fn main() -> Result<(), dezhban::ConfigError> {
 }
 ```
 
-A timeout inside retry gives each attempt a fresh deadline, capped by any outer deadline. Synchronous operations observe deadlines at cooperative checkpoints. [See the ordering and cancellation rules.](docs/concurrency.md)
+A timeout inside retry gives each attempt a fresh deadline, capped by any outer deadline. Synchronous operations observe deadlines at cooperative checkpoints. [Compare both orders in a runnable example.](docs/timeout-and-retry.md)
 
 ## Async use
 
@@ -99,6 +99,7 @@ Cancellation, execution and retry budgets, and structured metrics are shared thr
 
 | Example | What it shows |
 |---|---|
+| [`retry_and_breaker`](examples/retry_and_breaker.rs) | Compare a total deadline with a per-attempt timeout, then see a breaker open and recover |
 | [`all_strategies`](examples/all_strategies.rs) | A printed walkthrough of every strategy, including both hedging modes and all five rate limiters |
 | [`integrations`](examples/integrations.rs) | Synchronous HTTP-style retry, database fallback, and a background job |
 | [`async_service`](examples/async_service.rs) | Async retry and immediate concurrency admission |
@@ -109,6 +110,7 @@ cargo run --example all_strategies --all-features
 
 ## Documentation
 
+- [Compare total and per-attempt timeouts](docs/timeout-and-retry.md)
 - [Choose and order strategies](docs/strategies.md)
 - [Understand the pipeline and typed outcomes](docs/architecture.md)
 - [Wire up clocks, timers, and clients](docs/runtime-integration.md)
